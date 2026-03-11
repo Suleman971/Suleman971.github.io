@@ -1,13 +1,590 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suleman Sohail Sarwar | Computer Engineer Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0f172a',
+                            accent: '#3b82f6',
+                            slate: '#64748b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-bg text-slate-300 font-sans selection:bg-brand-accent/30 selection:text-white;
+            }
+        }
+
+        @layer components {
+            .glass {
+                @apply bg-white/5 backdrop-blur-md border border-white/10;
+            }
+            .grid-pattern {
+                background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.1) 1px, transparent 0);
+                background-size: 40px 40px;
+            }
+        }
+
+        [x-cloak] { display: none !important; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            @apply bg-brand-bg;
+        }
+        ::-webkit-scrollbar-thumb {
+            @apply bg-white/10 rounded-full hover:bg-brand-accent/50 transition-colors;
+        }
+    </style>
+</head>
+<body x-data="{ 
+    scrolled: false, 
+    activeSection: 'home',
+    sections: ['home', 'about', 'experience', 'projects', 'skills', 'contact'],
+    init() {
+        window.addEventListener('scroll', () => {
+            this.scrolled = window.scrollY > 50;
+            
+            const scrollPos = window.scrollY + 100;
+            this.sections.forEach(section => {
+                const el = document.getElementById(section);
+                if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+                    this.activeSection = section;
+                }
+            });
+        });
+        lucide.createIcons();
+    }
+}">
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 grid-pattern pointer-events-none z-0"></div>
+    <div class="fixed inset-0 bg-gradient-to-b from-brand-bg/0 via-brand-bg/50 to-brand-bg pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav 
+        :class="scrolled ? 'glass py-3' : 'py-6'"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    >
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="font-mono font-bold text-xl text-white flex items-center gap-2">
+                <i data-lucide="circuit-board" class="text-brand-accent w-6 h-6"></i>
+                <span class="hidden sm:inline">ENGINEER PORTFOLIO</span>
+            </div>
+            
+            <div class="flex gap-1 sm:gap-6">
+                <template x-for="item in sections" :key="item">
+                    <a
+                        :href="'#' + item"
+                        :class="activeSection === item ? 'text-brand-accent' : 'text-slate-400 hover:text-white'"
+                        class="text-[10px] sm:text-sm font-mono uppercase tracking-widest px-2 py-1 transition-colors"
+                        x-text="item"
+                    ></a>
+                </template>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20">
+            <div class="max-w-4xl text-center">
+                <div class="inline-block px-4 py-1 glass rounded-full text-brand-accent text-xs font-mono mb-6 tracking-widest uppercase">
+                    Systems & Embedded Specialist
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+                    Suleman Sohail Sarwar <span class="text-brand-accent">|</span> Computer Engineer
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    Building robust hardware-software interfaces and intelligent embedded solutions.
+                </p>
+                
+                <div class="mt-12 flex flex-wrap justify-center gap-4">
+                    <a href="#projects" class="px-8 py-4 bg-brand-accent hover:bg-blue-600 text-white font-mono text-sm rounded-lg transition-all transform hover:-translate-y-1">
+                        VIEW PROJECTS
+                    </a>
+                    <a href="#contact" class="px-8 py-4 glass hover:bg-white/10 text-white font-mono text-sm rounded-lg transition-all transform hover:-translate-y-1">
+                        GET IN TOUCH
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-8 flex items-center gap-4">
+                            <span class="text-brand-accent font-mono text-xl">01.</span> About Me
+                        </h2>
+                        <div class="space-y-6 text-lg text-slate-400 leading-relaxed">
+                            <p>
+                                A Computer Engineering graduate specializing in bridging complex hardware systems with intelligent software.
+                            </p>
+                            <p>
+                                I have a strong foundation in digital logic, embedded systems design, and advanced deep learning, focusing on building optimized, real-time, end-to-end engineering solutions.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="aspect-square glass rounded-2xl overflow-hidden relative group">
+                            <div class="absolute inset-0 bg-brand-accent/20 group-hover:bg-transparent transition-colors duration-500"></div>
+                            <a href="https://postimg.cc/4YqT5j1c" target="_blank" rel="noopener noreferrer">
+                                <img 
+                                    src="https://i.postimg.cc/Xv77VbGs/me.jpg" 
+                                    alt="Suleman Sohail Sarwar" 
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                                    referrerpolicy="no-referrer"
+                                >
+                            </a>
+                            <div class="absolute -bottom-4 -right-4 w-32 h-32 glass rounded-2xl flex items-center justify-center">
+                                <i data-lucide="microchip" class="w-12 h-12 text-brand-accent"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-32 px-6 bg-white/[0.01]">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-white mb-16 flex items-center gap-4">
+                    <span class="text-brand-accent font-mono text-xl">02.</span> Work Experience
+                </h2>
+                
+                <div class="space-y-12">
+                    <!-- Experience 1 -->
+                    <div class="relative pl-8 border-l border-white/10">
+                        <div class="absolute left-[-5px] top-0 w-2.5 h-2.5 rounded-full bg-brand-accent shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Information Technology Engineer</h3>
+                                <p class="text-brand-accent font-mono text-sm">FFBL Power Company Limited</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-500 font-mono text-xs">
+                                <i data-lucide="calendar" class="w-3 h-3"></i>
+                                Mar 2026 - Present
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Developing and maintaining internal enterprise IT systems to automate organizational workflows and enhance operational efficiency.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Designing technology-driven solutions to improve system usability and streamline cross-departmental processes.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Collaborating with cross-functional teams to manage complex technology systems within a large-scale industrial power plant environment.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="relative pl-8 border-l border-white/10">
+                        <div class="absolute left-[-5px] top-0 w-2.5 h-2.5 rounded-full bg-brand-accent shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Information Technology Engineer Intern</h3>
+                                <p class="text-brand-accent font-mono text-sm">Fauji Fertilizer Company</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-500 font-mono text-xs">
+                                <i data-lucide="calendar" class="w-3 h-3"></i>
+                                Oct 2025 - Feb 2026
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Contributed to the design and implementation of internal IT systems aimed at automating routine organizational workflows.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Supported enterprise IT infrastructure and assisted in troubleshooting technical issues to ensure system reliability.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Gained practical experience in managing large-scale industrial IT operations and improving system usability for internal teams.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Experience 3 -->
+                    <div class="relative pl-8 border-l border-white/10">
+                        <div class="absolute left-[-5px] top-0 w-2.5 h-2.5 rounded-full bg-brand-accent shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Research Intern</h3>
+                                <p class="text-brand-accent font-mono text-sm">National Agricultural Research Centre (NARC)</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-500 font-mono text-xs">
+                                <i data-lucide="calendar" class="w-3 h-3"></i>
+                                Feb 2025 - Apr 2025
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Spearheaded research on AI-driven wheat disease detection using localized regional datasets.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Developed and optimized deep learning architectures to automate the identification of agricultural pathologies.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Collaborated with agricultural scientists to translate research findings into functional technical specifications.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Experience 4 -->
+                    <div class="relative pl-8 border-l border-white/10">
+                        <div class="absolute left-[-5px] top-0 w-2.5 h-2.5 rounded-full bg-brand-accent shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Engineering Intern</h3>
+                                <p class="text-brand-accent font-mono text-sm">Huawei Technologies</p>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-500 font-mono text-xs">
+                                <i data-lucide="calendar" class="w-3 h-3"></i>
+                                Jul 2024 - Aug 2024
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Contributed to the Operational Web Services team by developing and optimizing web-based solutions for enhanced performance.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Conducted rigorous testing and debugging of web services to ensure high reliability and seamless service delivery.
+                            </li>
+                            <li class="text-slate-400 text-sm flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent shrink-0 mt-0.5"></i>
+                                Collaborated in an Agile environment with senior engineers to enhance enterprise-level web infrastructure.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-32 px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-white mb-16 flex items-center gap-4">
+                    <span class="text-brand-accent font-mono text-xl">03.</span> Engineering Solutions
+                </h2>
+
+                <!-- Featured Project -->
+                <div class="glass p-8 md:p-12 rounded-3xl border-brand-accent/30 mb-12 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <i data-lucide="trophy" class="w-64 h-64"></i>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <i data-lucide="trophy" class="w-8 h-8 text-yellow-500"></i>
+                                <span class="text-yellow-500 font-mono text-xs font-bold tracking-widest uppercase">
+                                    P@SHA Awards 2025 Runner-Up
+                                </span>
+                            </div>
+                            
+                            <h3 class="text-3xl font-bold text-white mb-4 group-hover:text-brand-accent transition-colors">
+                                AI-Driven Wheat Rust Detection
+                            </h3>
+                            
+                            <p class="text-brand-accent font-mono text-sm mb-6">
+                                Collaborator: National Agriculture Research Center (NARC), Pakistan
+                            </p>
+                            
+                            <p class="text-slate-400 leading-relaxed mb-8">
+                                Developed an end-to-end deep learning system for automated wheat rust disease detection. Implemented using Python and TensorFlow. Designed and optimized a custom VGG16 + Siamese network architecture. Achieved over 90% detection accuracy.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-3">
+                                <span class="text-[10px] font-mono px-3 py-1 bg-brand-accent/10 text-brand-accent rounded-full border border-brand-accent/20">Python</span>
+                                <span class="text-[10px] font-mono px-3 py-1 bg-brand-accent/10 text-brand-accent rounded-full border border-brand-accent/20">TensorFlow</span>
+                                <span class="text-[10px] font-mono px-3 py-1 bg-brand-accent/10 text-brand-accent rounded-full border border-brand-accent/20">Deep Learning</span>
+                                <span class="text-[10px] font-mono px-3 py-1 bg-brand-accent/10 text-brand-accent rounded-full border border-brand-accent/20">Computer Vision</span>
+                            </div>
+                        </div>
+                        
+                        <div class="glass rounded-2xl overflow-hidden aspect-video relative">
+                            <a href="https://postimg.cc/0bSGjwBr" target="_blank" rel="noopener noreferrer">
+                                <img 
+                                    src="https://i.postimg.cc/4NLW8vvv/me2.jpg" 
+                                    alt="AI Project Visualization" 
+                                    class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity"
+                                    referrerpolicy="no-referrer"
+                                >
+                            </a>
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <i data-lucide="brain-circuit" class="w-16 h-16 text-brand-accent opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Projects -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Project 1 -->
+                    <div class="glass p-6 rounded-2xl flex flex-col h-full hover:bg-white/[0.07] transition-all group">
+                        <div class="mb-6 text-brand-accent group-hover:scale-110 transition-transform origin-left">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-3 text-base group-hover:text-brand-accent transition-colors">
+                            ESP32 Smart Home Automation
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6 flex-grow">
+                            IoT ecosystem with remote sensor integration and centralized WiFi command logic.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">ESP32</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">IoT</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">C++</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">WiFi</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="glass p-6 rounded-2xl flex flex-col h-full hover:bg-white/[0.07] transition-all group">
+                        <div class="mb-6 text-brand-accent group-hover:scale-110 transition-transform origin-left">
+                            <i data-lucide="settings" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-3 text-base group-hover:text-brand-accent transition-colors">
+                            Automatic Home Gate Control
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6 flex-grow">
+                            Microcontroller-based precision control system with custom motor driver firmware.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">Microcontrollers</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">Firmware</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">Motor Control</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="glass p-6 rounded-2xl flex flex-col h-full hover:bg-white/[0.07] transition-all group">
+                        <div class="mb-6 text-brand-accent group-hover:scale-110 transition-transform origin-left">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-3 text-base group-hover:text-brand-accent transition-colors">
+                            STM32 Real-Time Data Acquisition
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6 flex-grow">
+                            High-performance sensor sampling using ADC and serial communication (UART/SPI).
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">STM32</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">ADC</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">UART/SPI</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="glass p-6 rounded-2xl flex flex-col h-full hover:bg-white/[0.07] transition-all group">
+                        <div class="mb-6 text-brand-accent group-hover:scale-110 transition-transform origin-left">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-3 text-base group-hover:text-brand-accent transition-colors">
+                            DSP Signal Processing (TMS320C6713)
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6 flex-grow">
+                            Implemented real-time digital filtering and algorithm processing on a DSP development board.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">DSP</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">TMS320C6713</span>
+                            <span class="text-[9px] font-mono px-2 py-0.5 bg-white/5 text-slate-400 rounded border border-white/5">Algorithms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="py-32 px-6 bg-white/[0.02]">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-white mb-16 flex items-center gap-4">
+                    <span class="text-brand-accent font-mono text-xl">04.</span> Technical Skills
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Group 1 -->
+                    <div class="glass p-8 rounded-2xl hover:border-brand-accent/50 transition-colors group">
+                        <div class="mb-6 p-3 bg-white/5 rounded-xl w-fit group-hover:scale-110 transition-transform">
+                            <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-6 text-sm uppercase tracking-wider border-b border-white/10 pb-4">
+                            Core Engineering
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Embedded System Design
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Computer Architecture
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Digital Logic Design
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Circuit Analysis
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="glass p-8 rounded-2xl hover:border-brand-accent/50 transition-colors group">
+                        <div class="mb-6 p-3 bg-white/5 rounded-xl w-fit group-hover:scale-110 transition-transform">
+                            <i data-lucide="brain-circuit" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-6 text-sm uppercase tracking-wider border-b border-white/10 pb-4">
+                            Processing & AI
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                AI & Machine Learning
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Digital Signal Processing (DSP)
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Signals & Systems
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Digital Image Processing
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3 -->
+                    <div class="glass p-8 rounded-2xl hover:border-brand-accent/50 transition-colors group">
+                        <div class="mb-6 p-3 bg-white/5 rounded-xl w-fit group-hover:scale-110 transition-transform">
+                            <i data-lucide="terminal" class="w-5 h-5 text-purple-400"></i>
+                        </div>
+                        <h3 class="font-mono font-bold text-white mb-6 text-sm uppercase tracking-wider border-b border-white/10 pb-4">
+                            Software
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Python (TensorFlow, PyTorch)
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                C/C++
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Data Structures & Algorithms
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Object-Oriented Programming
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Database Management
+                            </li>
+                            <li class="text-sm text-slate-400 flex items-start gap-3">
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-accent mt-0.5 shrink-0"></i>
+                                Software Engineering
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white mb-8 flex items-center justify-center gap-4">
+                    <span class="text-brand-accent font-mono text-xl">05.</span> Get In Touch
+                </h2>
+                <p class="text-xl text-slate-400 mb-12 max-w-xl mx-auto">
+                    I am currently focused on advancing my research in Embedded Systems and AI, with a keen interest in pursuing Graduate studies. If you are a fellow researcher, a prospective collaborator, or just want to discuss the future of AI-driven engineering—my inbox is always open!
+                </p>
+                
+                <div class="flex flex-col items-center gap-6">
+                    <a 
+                        href="mailto:sulemansohail970@gmail.com" 
+                        class="px-12 py-5 glass hover:border-brand-accent text-white font-mono text-lg rounded-xl transition-all flex items-center gap-3 group"
+                    >
+                        <i data-lucide="mail" class="w-5 h-5 group-hover:text-brand-accent"></i>
+                        Say Hello
+                    </a>
+                    
+                    <div class="flex gap-8 mt-8">
+                        <a 
+                            href="https://linkedin.com/in/sulemansohailsarwar" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="text-slate-400 hover:text-brand-accent transition-colors"
+                        >
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5 text-center relative z-10">
+        <p class="font-mono text-xs text-slate-500 tracking-widest uppercase">
+            Designed & Built by Suleman Sohail Sarwar © 2026
+        </p>
+    </footer>
+</body>
+</html>
